@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    background-color: #107C10;
+    color: white;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 0 8px;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+section {
+    border-top: 1px solid #ccc;
+    padding: 10px 0 20px 0;
+}
+
+canvas {
+    border: 1px solid #ccc;
+}
+
+img, svg, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+button, .gumb {
+    background-color: #107C10;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    margin: 3px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.gumb {
+    display: inline-block;
+    background-color: black;
+}
+
+.barva {
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #999;
+}
+
+ol {
+    text-align: left;
+}

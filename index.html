@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xbox znak z Bezierjevimi krivuljami</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Xbox znak – Bezierjeve krivulje</h1>
+    <nav>
+        <a href="#original">Original (PNG)</a>
+        <a href="#bezier">Canvas – bezierCurveTo</a>
+        <a href="#svg">SVG</a>
+    </nav>
+</header>
+
+<main>
+    <section id="original">
+        <h2>Originalni znak</h2>
+        <p>Originalno sliko znaka, ki sem jo naložil v GIMP in jo obrisal z orodjem <b>Poti</b>.</p>
+        <img src="img/xbox-original.png" alt="Originalni znak Xbox" width="320" height="320">
+        <p><a class="gumb" href="img/xbox-original.png" download>Prenesi PNG</a></p>
+    </section>
+
+    <section id="bezier">
+        <h2>1. Znak s funkcijo bezierCurveTo</h2>
+        <p>Znak je narisan na <code>&lt;canvas&gt;</code> s funkcijo
+           <code>bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)</code>. Točke so izvožene iz GIMP-a.</p>
+
+        <canvas id="platno" width="480" height="480">Vaš brskalnik ne podpira elementa canvas.</canvas>
+
+        <div class="kontrole">
+            <button onclick="narisiCelo()">Nariši</button>
+            <button onclick="narisiPostopno()">Nariši korak za korakom</button>
+            <button onclick="prikaziTocke()">Prikaži kontrolne točke</button>
+            <button onclick="primerjaj()">Primerjaj z originalom</button>
+        </div>
+
+        <p>Barva:
+            <button class="barva" style="background:#107C10" onclick="nastaviBarvo('#107C10')" title="Zelena"></button>
+            <button class="barva" style="background:#000000" onclick="nastaviBarvo('#000000')" title="Črna"></button>
+            <button class="barva" style="background:#1e90ff" onclick="nastaviBarvo('#1e90ff')" title="Modra"></button>
+            <button class="barva" style="background:#e53935" onclick="nastaviBarvo('#e53935')" title="Rdeča"></button>
+            <button class="barva" style="background:#8e24aa" onclick="nastaviBarvo('#8e24aa')" title="Vijolična"></button>
+        </p>
+
+        <p><a class="gumb" href="xbox-bezier.js" download>Prenesi JavaScript kodo</a></p>
+    </section>
+
+    <section id="svg">
+        <h2>2. Znak z značko &lt;svg&gt;</h2>
+        <p>Isti znak, zapisan z ukazi M(premik), C (kubična krivulja) in Z (zapri pot).</p>
+
+        <svg width="320" height="320" viewBox="0 0 960 960">
+            <g fill="#107C10">
+                <!-- zgornji del -->
+                <path d="M 246,74
+                         C 390.76,-9.89 569.24,-9.89 714.2,73.66
+                         C 719,76 722,77 716,77
+                         C 640,70 560,98 488,140
+                         C 483,143 477,143 472,140
+                         C 400,98 320,70 244,77
+                         C 240,77 241,75 246,74 Z"/>
+                <!-- levi del -->
+                <path d="M 146,150
+                         C 156,140 166,138 180,142
+                         C 240,160 290,205 352,268
+                         C 235,410 95,600 108,762
+                         C 108,766 104,766 101,761
+                         C -34.53,573.49 -16.22,314.94 146.38,150.37 Z"/>
+                <!-- desni del -->
+                <path d="M 814,150
+                         C 804,140 794,138 780,142
+                         C 720,160 670,205 608,268
+                         C 725,410 865,600 852,762
+                         C 852,766 856,766 859,761
+                         C 994.53,573.49 976.22,314.94 813.62,150.37 Z"/>
+                <!-- spodnji del -->
+                <path d="M 482,390
+                         C 560,440 700,580 770,680
+                         C 800,725 812,765 803,805
+                         C 800,818 792,826 785,834
+                         C 610.19,986.9 349.81,986.9 173.87,835.31
+                         C 168,826 160,818 157,805
+                         C 148,765 160,725 190,680
+                         C 260,580 400,440 478,390
+                         C 480,389 481,389 482,390 Z"/>
+            </g>
+        </svg>
+
+        <p>Ker je SVG vektorski, ostane oster pri vsaki velikosti:</p>
+        <div class="velikosti">
+            <img src="xbox.svg" alt="Xbox SVG majhen" width="40" height="40">
+            <img src="xbox.svg" alt="Xbox SVG srednji" width="80" height="80">
+            <img src="xbox.svg" alt="Xbox SVG velik" width="140" height="140">
+        </div>
+
+        <p><a class="gumb" href="xbox.svg" download>Prenesi SVG</a></p>
+    </section>
+
+</main>
+
+<script src="xbox-bezier.js"></script>
+</body>
+</html>
